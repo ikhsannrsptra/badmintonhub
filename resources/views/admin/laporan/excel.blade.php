@@ -1,15 +1,15 @@
-<table>
+﻿<table>
     <tr>
         <td colspan="6" style="text-align: right; font-size: 10px; color: #777;">Dicetak pada: {{ now()->timezone('Asia/Jakarta')->format('d M Y H:i') }} WIB</td>
     </tr>
     <tr>
-        <td colspan="6" style="text-align: center; font-size: 20px; font-weight: bold; color: #16a34a;">BADMINTON HUB</td>
+        <td colspan="6" style="text-align: center; font-size: 20px; font-weight: bold; color: #16a34a;">Narasa Badminton</td>
     </tr>
     <tr>
         <td colspan="6" style="text-align: center; font-size: 12px; color: #333;">Jl. Gotong Royong II Purwodadi,Kecamatan Sukarami Kelurahan Sukodadi, Palembang</td>
     </tr>
     <tr>
-        <td colspan="6" style="text-align: center; font-size: 11px; color: #555;">Telp: 0812-3456-7890 | Email: badmintonhub@gmail.com | Web: www.badmintonhub.com</td>
+        <td colspan="6" style="text-align: center; font-size: 11px; color: #555;">Telp: 0812-3456-7890 | Email: narasabadminton@gmail.com | Web: www.narasabadminton.com</td>
     </tr>
     <tr>
         <td colspan="6"></td>
@@ -65,6 +65,6 @@
     </tr>
     <tr>
         <td colspan="4"></td>
-        <td colspan="2" style="text-align: right;">Admin BadmintonHub</td>
+        <td colspan="2" style="text-align: right;">Admin Narasa Badminton</td>
     </tr>
 </table>

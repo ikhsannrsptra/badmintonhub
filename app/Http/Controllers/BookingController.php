@@ -7,6 +7,7 @@ use App\Models\Lapangan;
 use App\Models\Pembayaran;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class BookingController extends Controller
@@ -25,6 +26,50 @@ class BookingController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'lapangan_id'  => 'required',
+            'tanggal'      => 'required|date',
+            'jam_mulai'    => 'required',
+            'jam_selesai'  => 'required',
+            'total_harga'  => 'required|numeric',
+            'nama_customer'=> 'required',
+            'email'        => 'required|email',
+        ]);
+
+        // Format jam agar konsisten HH:MM:SS
+        $jamMulai = strlen($request->jam_mulai) === 5
+            ? $request->jam_mulai . ':00'
+            : $request->jam_mulai;
+
+        $jamSelesai = strlen($request->jam_selesai) === 5
+            ? $request->jam_selesai . ':00'
+            : $request->jam_selesai;
+
+        // Validasi jam mulai < jam selesai
+        if ($jamMulai >= $jamSelesai) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Jam mulai harus lebih awal dari jam selesai.');
+        }
+
+        // CEK JADWAL BENTROK (admin booking)
+        $cekBentrok = Booking::where('lapangan_id', $request->lapangan_id)
+            ->where('tanggal', $request->tanggal)
+            ->whereIn('status', ['Pending', 'Terkonfirmasi'])
+            ->where(function ($query) use ($jamMulai, $jamSelesai) {
+                $query->where('jam_mulai', '<', $jamSelesai)
+                      ->where('jam_selesai', '>', $jamMulai);
+            })
+            ->exists();
+
+        if ($cekBentrok) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Lapangan sudah dibooking pada jam tersebut. Silakan pilih jam lain.');
+        }
+
         Booking::create([
             'user_id'       => auth()->id(),
             'kode_booking'  => 'BK-' . time(),
@@ -32,8 +77,8 @@ class BookingController extends Controller
             'email'         => $request->email,
             'lapangan_id'   => $request->lapangan_id,
             'tanggal'       => $request->tanggal,
-            'jam_mulai'     => $request->jam_mulai,
-            'jam_selesai'   => $request->jam_selesai,
+            'jam_mulai'     => $jamMulai,
+            'jam_selesai'   => $jamSelesai,
             'total_harga'   => $request->total_harga,
             'status'        => $request->status ?? 'Pending',
         ]);
@@ -102,66 +147,101 @@ class BookingController extends Controller
     {
         $request->validate([
             'lapangan_id'       => 'required',
-            'tanggal'           => 'required',
             'jam_mulai'         => 'required',
             'jam_selesai'       => 'required',
+            'durasi'            => 'required|in:1,2,3',
             'total_harga'       => 'required|numeric',
             'bukti_pembayaran'  => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'metode_pembayaran' => 'required',
         ]);
 
-        $tanggalDatabase = $this->ubahTanggalIndonesia($request->tanggal);
+        // Gunakan tanggal hari ini dari server (lebih aman)
+        $now = Carbon::now('Asia/Jakarta');
+        $tanggalDatabase = $now->toDateString();
 
-        // FORMAT JAM AGAR SAMA DENGAN DATABASE
-        $jamMulai = strlen($request->jam_mulai) === 5
-            ? $request->jam_mulai . ':00'
-            : $request->jam_mulai;
+        // CEK JAM OPERASIONAL (06:00 - 22:00)
+        $jamBuka = 6;
+        $jamTutup = 22;
+        $currentHour = $now->hour;
 
-        $jamSelesai = strlen($request->jam_selesai) === 5
-            ? $request->jam_selesai . ':00'
-            : $request->jam_selesai;
-
-        // CEK JADWAL BENTROK
-        $cekBentrok = Booking::where('lapangan_id', $request->lapangan_id)
-            ->where('tanggal', $tanggalDatabase)
-            ->whereIn('status', ['Pending', 'Terkonfirmasi'])
-            ->where(function ($query) use ($jamMulai, $jamSelesai) {
-                $query->where('jam_mulai', '<', $jamSelesai)
-                      ->where('jam_selesai', '>', $jamMulai);
-            })
-            ->exists();
-
-        if ($cekBentrok) {
+        if ($currentHour < $jamBuka || $currentHour >= $jamTutup) {
             return redirect()
                 ->back()
-                ->withInput()
-                ->with('error', 'Jadwal sudah dibooking. Silakan pilih jam lain.');
+                ->with('error', 'Booking hanya bisa dilakukan pada jam operasional (06:00 - 22:00).');
         }
 
-        $bukti = $request->file('bukti_pembayaran')
-            ->store('bukti_pembayaran', 'public');
+        // FORMAT JAM DARI WAKTU SERVER (bukan dari form — lebih aman)
+        $jamMulai = $now->format('H:i:s');
+        $durasi   = (int) $request->durasi;
+        $endTime  = $now->copy()->addHours($durasi);
+        $jamSelesai = $endTime->format('H:i:s');
 
-        $booking = Booking::create([
-            'user_id'       => auth()->id(),
-            'kode_booking'  => 'BK-' . time(),
-            'nama_customer' => auth()->user()->name,
-            'email'         => auth()->user()->email,
-            'lapangan_id'   => $request->lapangan_id,
-            'tanggal'       => $tanggalDatabase,
-            'jam_mulai'     => $jamMulai,
-            'jam_selesai'   => $jamSelesai,
-            'total_harga'   => $request->total_harga,
-            'status'        => 'Pending',
-        ]);
+        // CEK APAKAH JAM SELESAI MELEBIHI JAM TUTUP
+        $closingTime = Carbon::parse($tanggalDatabase . ' ' . $jamTutup . ':00:00', 'Asia/Jakarta');
 
-        Pembayaran::create([
-            'booking_id'        => $booking->id,
-            'nama_pengirim'     => auth()->user()->name,
-            'metode_pembayaran' => $request->metode_pembayaran,
-            'jumlah_bayar'      => $request->total_harga,
-            'bukti_pembayaran'  => $bukti,
-            'status'            => 'Pending',
-        ]);
+        if ($endTime->greaterThan($closingTime)) {
+            return redirect()
+                ->back()
+                ->with('error', 'Durasi booking melebihi jam tutup (22:00). Silakan pilih durasi yang lebih pendek.');
+        }
+
+        // CEK JADWAL BENTROK — gunakan DB::transaction + lockForUpdate untuk cegah race condition
+        try {
+            $result = DB::transaction(function () use ($request, $tanggalDatabase, $jamMulai, $jamSelesai, $now) {
+                // Lock rows yang overlap agar tidak ada dua transaksi bersamaan lolos
+                $cekBentrok = Booking::where('lapangan_id', $request->lapangan_id)
+                    ->where('tanggal', $tanggalDatabase)
+                    ->whereIn('status', ['Pending', 'Terkonfirmasi'])
+                    ->where(function ($query) use ($jamMulai, $jamSelesai) {
+                        $query->where('jam_mulai', '<', $jamSelesai)
+                              ->where('jam_selesai', '>', $jamMulai);
+                    })
+                    ->lockForUpdate()
+                    ->exists();
+
+                if ($cekBentrok) {
+                    return ['error' => 'Lapangan sudah dibooking pada jam tersebut. Silakan coba jam lain.'];
+                }
+
+                $bukti = request()->file('bukti_pembayaran')
+                    ->store('bukti_pembayaran', 'public');
+
+                $booking = Booking::create([
+                    'user_id'       => auth()->id(),
+                    'kode_booking'  => 'BK-' . time(),
+                    'nama_customer' => auth()->user()->name,
+                    'email'         => auth()->user()->email,
+                    'lapangan_id'   => $request->lapangan_id,
+                    'tanggal'       => $tanggalDatabase,
+                    'jam_mulai'     => $jamMulai,
+                    'jam_selesai'   => $jamSelesai,
+                    'total_harga'   => $request->total_harga,
+                    'status'        => 'Pending',
+                ]);
+
+                Pembayaran::create([
+                    'booking_id'        => $booking->id,
+                    'nama_pengirim'     => auth()->user()->name,
+                    'metode_pembayaran' => $request->metode_pembayaran,
+                    'jumlah_bayar'      => $request->total_harga,
+                    'bukti_pembayaran'  => $bukti,
+                    'status'            => 'Pending',
+                ]);
+
+                return ['success' => true];
+            });
+
+            if (isset($result['error'])) {
+                return redirect()
+                    ->back()
+                    ->with('error', $result['error']);
+            }
+
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->with('error', 'Terjadi kesalahan saat memproses booking. Silakan coba lagi.');
+        }
 
         return redirect()
             ->route('user.riwayat')

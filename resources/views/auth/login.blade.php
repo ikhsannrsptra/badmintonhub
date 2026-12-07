@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Masuk - BadmintonHub</title>
+    <title>Masuk - Narasa Badminton</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -283,8 +283,8 @@
         {{-- LEFT --}}
         <div class="left-side">
             <div class="brand-name">
-                <img src="{{ asset('images/Logo BadmintonHub.png') }}" alt="Logo">
-                BadmintonHub
+                <img src="{{ asset('images/Logo Narasa Badminton.png') }}" alt="Logo">
+                Narasa Badminton
             </div>
             <h2>Selamat Datang<br>Kembali! 👋</h2>
             <p>Masuk ke akun Anda dan mulai<br>booking lapangan favorit Anda.</p>

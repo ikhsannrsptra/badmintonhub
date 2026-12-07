@@ -10,6 +10,7 @@ use App\Http\Controllers\PromoController;
 use App\Http\Controllers\LaporanController;
 use App\Models\Promo;
 use App\Models\Booking;
+use App\Models\Lapangan;
 use Carbon\Carbon;
 
 /*
@@ -19,6 +20,66 @@ use Carbon\Carbon;
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+// API public: ketersediaan lapangan real-time (tanpa login)
+Route::get('/api/lapangan-availability', function () {
+    $now = Carbon::now('Asia/Jakarta');
+    $today = $now->toDateString();
+    $currentTime = $now->format('H:i:s');
+
+    $lapangans = Lapangan::where('status', 'Aktif')
+        ->with(['bookings' => function ($q) use ($today) {
+            $q->where('tanggal', $today)
+              ->whereIn('status', ['Pending', 'Terkonfirmasi'])
+              ->orderBy('jam_mulai');
+        }])
+        ->get()
+        ->map(function ($lap) use ($currentTime, $today) {
+            $bookings = $lap->bookings->map(function ($b) use ($currentTime) {
+                $sedangDigunakan = $b->status === 'Terkonfirmasi'
+                    && $b->jam_mulai <= $currentTime
+                    && $b->jam_selesai > $currentTime;
+
+                return [
+                    'id'          => $b->id,
+                    'jam_mulai'   => substr($b->jam_mulai, 0, 5),
+                    'jam_selesai' => substr($b->jam_selesai, 0, 5),
+                    'status'      => $b->status,
+                    'sedang_digunakan' => $sedangDigunakan,
+                ];
+            });
+
+            // Tentukan status lapangan saat ini
+            $sedangDigunakan = $bookings->where('sedang_digunakan', true)->count() > 0;
+            $adaBookingAktif = $bookings->count() > 0;
+
+            if ($sedangDigunakan) {
+                $statusLapangan = 'Sedang Digunakan';
+            } elseif ($adaBookingAktif) {
+                $statusLapangan = 'Ada Booking';
+            } else {
+                $statusLapangan = 'Tersedia';
+            }
+
+            return [
+                'id'             => $lap->id,
+                'nama_lapangan'  => $lap->nama_lapangan,
+                'tipe'           => $lap->tipe,
+                'harga_per_jam'  => $lap->harga_per_jam,
+                'kapasitas'      => $lap->kapasitas,
+                'fasilitas'      => $lap->fasilitas,
+                'gambar'         => $lap->gambar ? asset('storage/' . $lap->gambar) : null,
+                'status_realtime'=> $statusLapangan,
+                'bookings_today' => $bookings,
+            ];
+        });
+
+    return response()->json([
+        'server_time' => $now->format('H:i:s'),
+        'server_date' => $now->format('Y-m-d'),
+        'lapangans'   => $lapangans,
+    ]);
+});
 
 /*
 | AUTH
@@ -43,60 +104,57 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 /*
 |--------------------------------------------------------------------------
-| USER
+| USER (harus login)
 |--------------------------------------------------------------------------
 */
 
-Route::get('/user/dashboard', [BookingController::class, 'dashboardUser'])
-    ->name('user.dashboard');
+Route::middleware('auth')->group(function () {
 
-Route::get('/user/lapangan', [LapanganController::class, 'userIndex'])
-    ->name('user.lapangan');
+    Route::get('/user/dashboard', [BookingController::class, 'dashboardUser'])
+        ->name('user.dashboard');
 
-Route::get('/user/booking/{id}', function ($id) {
+    Route::get('/user/lapangan', [LapanganController::class, 'userIndex'])
+        ->name('user.lapangan');
 
-    $promo = Promo::where('status', 'Aktif')->first();
-    
-    $lapangan = \App\Models\Lapangan::findOrFail($id);
+    Route::get('/user/booking/{id}', function ($id) {
 
-    $bookings = Booking::where('lapangan_id', $id)
-        ->whereIn('status', ['Pending', 'Terkonfirmasi'])
-        ->get();
+        $promo = Promo::where('status', 'Aktif')->first();
+        
+        $lapangan = \App\Models\Lapangan::findOrFail($id);
 
-    $bookedSlots = [];
+        // Ambil semua booking hari ini untuk lapangan ini (Pending & Terkonfirmasi)
+        $today = Carbon::now('Asia/Jakarta')->toDateString();
+        $bookingsToday = Booking::where('lapangan_id', $id)
+            ->where('tanggal', $today)
+            ->whereIn('status', ['Pending', 'Terkonfirmasi'])
+            ->orderBy('jam_mulai')
+            ->get(['jam_mulai', 'jam_selesai', 'status']);
 
-    foreach ($bookings as $booking) {
-        $tanggal = Carbon::parse($booking->tanggal)->format('Y-m-d');
+        return view('user.booking.index', compact(
+            'id',
+            'lapangan',
+            'promo',
+            'bookingsToday'
+        ));
 
-        $bookedSlots[$tanggal][] = [
-            'jam_mulai'   => substr($booking->jam_mulai, 0, 5),
-            'jam_selesai' => substr($booking->jam_selesai, 0, 5),
-        ];
-    }
+    })->name('user.booking');
 
-    return view('user.booking.index', compact(
-        'id',
-        'lapangan',
-        'promo',
-        'bookedSlots'
-    ));
+    Route::post('/user/booking/store', [BookingController::class, 'storeUser'])
+        ->name('user.booking.store');
 
-})->name('user.booking');
+    Route::get('/user/riwayat', [BookingController::class, 'riwayatUser'])
+        ->name('user.riwayat');
 
-Route::post('/user/booking/store', [BookingController::class, 'storeUser'])
-    ->name('user.booking.store');
+    Route::get('/user/booking/{id}/pdf', [BookingController::class, 'cetakBoardingPass'])
+        ->name('user.booking.pdf');
 
-Route::get('/user/riwayat', [BookingController::class, 'riwayatUser'])
-    ->name('user.riwayat');
+    Route::get('/user/profil', [AuthController::class, 'profil'])
+        ->name('user.profil');
 
-Route::get('/user/booking/{id}/pdf', [BookingController::class, 'cetakBoardingPass'])
-    ->name('user.booking.pdf');
+    Route::post('/user/profil/update', [AuthController::class, 'updateProfil'])
+        ->name('user.profil.update');
 
-Route::get('/user/profil', [AuthController::class, 'profil'])
-    ->name('user.profil');
-
-Route::post('/user/profil/update', [AuthController::class, 'updateProfil'])
-    ->name('user.profil.update');
+});
 
 /*
 |--------------------------------------------------------------------------

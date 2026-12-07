@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Daftar - BadmintonHub</title>
+    <title>Daftar - Narasa Badminton</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -582,9 +582,9 @@
 
             <div class="brand-wrap">
                 <div class="brand-logo">
-                    <img src="{{ asset('images/Logo BadmintonHub.png') }}" alt="BadmintonHub Logo">
+                    <img src="{{ asset('images/Logo Narasa Badminton.png') }}" alt="Narasa Badminton Logo">
                 </div>
-                <span class="brand-name">BadmintonHub</span>
+                <span class="brand-name">Narasa Badminton</span>
             </div>
 
             <h1 class="hero-title">
@@ -602,7 +602,7 @@
             <div class="photo-card">
                 <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=700&q=80"
                      alt="Badminton court"
-                     onerror="this.src='https://placehold.co/700x200/006030/ffffff?text=BadmintonHub'">
+                     onerror="this.src='https://placehold.co/700x200/006030/ffffff?text=Narasa+Badminton'">
                 <div class="photo-overlay"></div>
                 <span class="photo-badge">
                     <i class="bi bi-geo-alt-fill me-1"></i>Lapangan Tersedia

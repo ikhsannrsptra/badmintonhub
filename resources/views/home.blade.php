@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>BadmintonHub - Booking Lapangan Lebih Mudah</title>
+    <title>Narasa Badminton - Booking Lapangan Lebih Mudah</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,6 +258,87 @@
     .btn-g{background:var(--green);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:13px 30px;border-radius:50px;display:inline-flex;align-items:center;gap:8px;transition:var(--trans);box-shadow:0 0 18px var(--green-glow);}
     .btn-g:hover{background:#15803d;color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-g);}
 
+    /* ══ DIGITAL CLOCK SECTION ══ */
+    .clock-section{background:linear-gradient(135deg,#0a1f14 0%,#122a1a 50%,#0a1f14 100%);padding:56px 0;position:relative;overflow:hidden;}
+    .clock-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(22,163,74,.15) 0%,transparent 70%);}
+    .clock-section::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+    .clock-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;}
+    .clock-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(74,222,128,.7);}
+    .clock-label i{font-size:8px;animation:clkpulse 2s infinite;}
+    @keyframes clkpulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .clock-display{display:flex;align-items:center;gap:6px;}
+    .clock-digit-group{display:flex;gap:4px;}
+    .clock-digit{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,88px);line-height:1;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 14px;min-width:clamp(48px,7vw,72px);text-align:center;position:relative;overflow:hidden;}
+    .clock-digit::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.04);}
+    .clock-sep{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,76px);color:var(--green);line-height:1;animation:sepblink 1s step-end infinite;padding:0 2px;}
+    @keyframes sepblink{0%,100%{opacity:1}50%{opacity:.2}}
+    .clock-date{font-size:15px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.5px;margin-top:4px;}
+    .clock-tz{display:inline-flex;align-items:center;gap:6px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);color:var(--green-light);padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:4px;}
+
+    /* ══ AVAILABILITY SECTION ══ */
+    .avail-section{padding:80px 0 90px;background:var(--bg2);}
+    .avail-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:44px;}
+    .avail-header-left{max-width:560px;}
+    .avail-live{display:inline-flex;align-items:center;gap:8px;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.18);border-radius:50px;padding:8px 18px;font-size:12px;font-weight:700;color:var(--green);}
+    .avail-live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:clkpulse 2s infinite;}
+    .avail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;}
+
+    /* Card */
+    .court-card{background:var(--card-bg);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:var(--trans);box-shadow:var(--shadow);}
+    .court-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-g);border-color:var(--green-border);}
+    .court-img-wrap{position:relative;height:190px;overflow:hidden;background:#e8f5e9;}
+    .court-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+    .court-card:hover .court-img-wrap img{transform:scale(1.08);}
+    .court-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-xlight),var(--bg2));color:var(--green);font-size:48px;}
+    .court-badge{position:absolute;top:14px;right:14px;padding:6px 14px;border-radius:50px;font-size:11px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);}
+    .badge-tersedia{background:rgba(22,163,74,.9);color:#fff;box-shadow:0 2px 12px rgba(22,163,74,.4);}
+    .badge-digunakan{background:rgba(220,38,38,.9);color:#fff;box-shadow:0 2px 12px rgba(220,38,38,.4);}
+    .badge-dibooking{background:rgba(234,179,8,.9);color:#000;box-shadow:0 2px 12px rgba(234,179,8,.4);}
+    .court-body{padding:24px;}
+    .court-name{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--ink);letter-spacing:.3px;margin-bottom:4px;}
+    .court-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--sub);margin-bottom:16px;flex-wrap:wrap;}
+    .court-meta span{display:flex;align-items:center;gap:5px;}
+    .court-price{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--green);}
+    .court-price small{font-size:12px;font-weight:400;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;}
+    .court-schedule{margin-top:16px;border-top:1px solid var(--border);padding-top:16px;}
+    .court-schedule-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+    .schedule-list{display:flex;flex-direction:column;gap:6px;max-height:140px;overflow-y:auto;}
+    .schedule-list::-webkit-scrollbar{width:4px;}
+    .schedule-list::-webkit-scrollbar-thumb{background:var(--green-border);border-radius:4px;}
+    .schedule-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;font-size:13px;transition:var(--trans);}
+    .schedule-item.aktif{background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.12);}
+    .schedule-item.pending{background:rgba(234,179,8,.06);border:1px solid rgba(234,179,8,.12);}
+    .schedule-item .sch-time{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;}
+    .schedule-item .sch-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px;}
+    .sch-status.aktif-s{background:rgba(220,38,38,.1);color:#dc2626;}
+    .sch-status.pending-s{background:rgba(234,179,8,.1);color:#b45309;}
+    .court-empty-schedule{padding:16px;text-align:center;color:var(--muted);font-size:13px;}
+    .court-empty-schedule i{font-size:24px;display:block;margin-bottom:6px;color:var(--green);}
+    .court-action{margin-top:18px;}
+    .btn-book{width:100%;background:var(--green);color:#fff;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--trans);box-shadow:0 4px 16px var(--green-glow);}
+    .btn-book:hover{background:#15803d;transform:translateY(-2px);box-shadow:var(--shadow-g);}
+
+    /* Loading skeleton */
+    .skel-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+    .skel-img{height:190px;background:linear-gradient(90deg,#eee 25%,#f5f5f5 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    .skel-body{padding:24px;}
+    .skel-line{height:14px;border-radius:8px;background:linear-gradient(90deg,#eee 25%,#f5f5f5 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;margin-bottom:10px;}
+    .skel-line.w60{width:60%}.skel-line.w80{width:80%}.skel-line.w40{width:40%}
+    @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+    /* Empty state */
+    .avail-empty{text-align:center;padding:80px 20px;}
+    .avail-empty i{font-size:64px;color:var(--green);opacity:.3;margin-bottom:16px;}
+    .avail-empty h4{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--ink);margin-bottom:8px;}
+    .avail-empty p{color:var(--sub);font-size:15px;}
+
+    /* Responsive adjustments */
+    @media(max-width:767px){
+        .avail-grid{grid-template-columns:1fr;}
+        .clock-digit{padding:6px 10px;min-width:40px;border-radius:10px;}
+        .avail-header{flex-direction:column;align-items:flex-start;}
+    }
+
     /* ══ RESPONSIVE ══ */
     @media(max-width:991px){
         .hc-content{padding:0 40px;}
@@ -294,10 +375,11 @@
     <div class="nav-inner">
         <a href="{{ route('home') }}" class="nav-logo">
             <div class="logo-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-            <span class="logo-text">Badminton<em>Hub</em></span>
+            <span class="logo-text">Narasa<em>Badminton</em></span>
         </a>
         <nav class="nav-links">
             <a href="#features">Fitur</a>
+            <a href="#availability">Ketersediaan</a>
             <a href="#how">Cara Kerja</a>
             <a href="#testi">Testimoni</a>
             <a href="#contact">Kontak</a>
@@ -410,6 +492,64 @@
     </div>
 </div>
 
+<!-- ══════ DIGITAL CLOCK ══════ -->
+<section class="clock-section" id="liveClock">
+    <div class="container">
+        <div class="clock-inner">
+            <div class="clock-label"><i class="bi bi-circle-fill"></i> WAKTU SAAT INI</div>
+            <div class="clock-display">
+                <div class="clock-digit-group">
+                    <div class="clock-digit" id="clkH1">0</div>
+                    <div class="clock-digit" id="clkH2">0</div>
+                </div>
+                <div class="clock-sep">:</div>
+                <div class="clock-digit-group">
+                    <div class="clock-digit" id="clkM1">0</div>
+                    <div class="clock-digit" id="clkM2">0</div>
+                </div>
+                <div class="clock-sep">:</div>
+                <div class="clock-digit-group">
+                    <div class="clock-digit" id="clkS1">0</div>
+                    <div class="clock-digit" id="clkS2">0</div>
+                </div>
+            </div>
+            <div class="clock-date" id="clkDate">Memuat...</div>
+            <div class="clock-tz"><i class="bi bi-globe-asia-australia"></i> WIB — Asia/Jakarta</div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ CEK KETERSEDIAAN LAPANGAN ══════ -->
+<section class="avail-section" id="availability">
+    <div class="container">
+        <div class="avail-header sr">
+            <div class="avail-header-left">
+                <div class="eyebrow">Ketersediaan Lapangan</div>
+                <h2 class="sec-title">CEK LAPANGAN <span class="accent">KOSONG</span></h2>
+                <p class="sec-sub mt-2">Lihat status semua lapangan secara real-time. Data diperbarui otomatis setiap 30 detik.</p>
+            </div>
+            <div class="avail-live"><div class="avail-live-dot"></div> LIVE UPDATE</div>
+        </div>
+
+        <!-- Loading skeleton -->
+        <div class="avail-grid" id="availSkeleton">
+            <div class="skel-card"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div>
+            <div class="skel-card"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div>
+            <div class="skel-card"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div>
+        </div>
+
+        <!-- Cards render here -->
+        <div class="avail-grid" id="availGrid" style="display:none;"></div>
+
+        <!-- Empty state -->
+        <div id="availEmpty" style="display:none;" class="avail-empty">
+            <i class="bi bi-calendar-x"></i>
+            <h4>Belum Ada Lapangan</h4>
+            <p>Saat ini belum ada lapangan yang tersedia. Silakan cek kembali nanti.</p>
+        </div>
+    </div>
+</section>
+
 <!-- ══════ STATS RIBBON ══════ -->
 <div class="stats-ribbon">
     <div class="ribbon-track">
@@ -498,7 +638,7 @@
             <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Desain aplikasinya sangat memanjakan mata, mudah dimengerti bahkan untuk yang gaptek sekalipun."</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=5" alt=""><div><div class="testi-name">Sarah Putri</div><div class="testi-role">Pemain Reguler · Bandung</div></div></div></div>
             <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Sebagai pengurus klub, aplikasi ini menyelamatkan hidup saya. Manajemen jadwal turnamen intern kami jadi sangat rapi dan terpusat. Recommended banget!"</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=8" alt=""><div><div class="testi-name">Budi Santoso</div><div class="testi-role">Klub Manager · Surabaya</div></div></div></div>
             <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Interface-nya clean banget! Booking jadi super cepet, notifikasi pengingat mainnya juga helpful banget."</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=15" alt=""><div><div class="testi-name">Reza Pratama</div><div class="testi-role">Atlet Junior · Yogyakarta</div></div></div></div>
-            <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Wajib banget pake BadmintonHub. Lapangannya banyak pilihannya, harganya transparan, dan proses booking-nya kilat!"</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=20" alt=""><div><div class="testi-name">Dewi Anggraeni</div><div class="testi-role">Pemain Casual · Medan</div></div></div></div>
+            <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Wajib banget pake Narasa Badminton. Lapangannya banyak pilihannya, harganya transparan, dan proses booking-nya kilat!"</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=20" alt=""><div><div class="testi-name">Dewi Anggraeni</div><div class="testi-role">Pemain Casual · Medan</div></div></div></div>
             <div class="testi-brick"><div class="testi-stars">★★★★★</div><p class="testi-text">"Bayar langsung dikonfirmasi dalam hitungan menit. Tidak ada drama, tidak ada ribet. Ini yang saya cari dari dulu!"</p><div class="testi-person"><img src="https://i.pravatar.cc/150?img=33" alt=""><div><div class="testi-name">Fajar Nugraha</div><div class="testi-role">Pemain Kompetitif · Semarang</div></div></div></div>
         </div>
     </div>
@@ -541,7 +681,7 @@
                         <div style="position:absolute; inset:0; pointer-events:none; border:1px solid rgba(0,0,0,.05); border-radius:24px 24px 0 0;"></div>
                     </div>
                     <div style="padding:36px; display:flex; flex-direction:column; justify-content:center; flex-grow:1;">
-                        <h4 style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--ink); margin-bottom:24px; letter-spacing:0.5px;">Kantor Pusat BadmintonHub</h4>
+                        <h4 style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--ink); margin-bottom:24px; letter-spacing:0.5px;">Kantor Pusat Narasa Badminton</h4>
                         <div class="d-flex align-items-start gap-3 mb-4">
                             <div style="width:44px; height:44px; border-radius:14px; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; transition:var(--trans);" onmouseover="this.style.background='var(--green)'; this.style.color='#fff'; this.style.transform='scale(1.1)';" onmouseout="this.style.background='var(--green-soft)'; this.style.color='var(--green)'; this.style.transform='scale(1)';"><i class="bi bi-geo-alt-fill"></i></div>
                             <div>
@@ -553,7 +693,7 @@
                             <div style="width:44px; height:44px; border-radius:14px; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; transition:var(--trans);" onmouseover="this.style.background='var(--green)'; this.style.color='#fff'; this.style.transform='scale(1.1)';" onmouseout="this.style.background='var(--green-soft)'; this.style.color='var(--green)'; this.style.transform='scale(1)';"><i class="bi bi-envelope-paper-fill"></i></div>
                             <div>
                                 <strong style="font-size:15px; color:var(--ink); display:block; margin-bottom:4px;">Kontak Kami</strong>
-                                <span style="font-size:14.5px; color:var(--sub); line-height:1.6;">+62 812 3456 7890<br>halo@badmintonhub.id</span>
+                                <span style="font-size:14.5px; color:var(--sub); line-height:1.6;">+62 812 3456 7890<br>halo@narasabadminton.id</span>
                             </div>
                         </div>
                     </div>
@@ -637,7 +777,7 @@
                 <div class="col-lg-4 sr">
                     <a href="{{ route('home') }}" class="f-logo">
                         <div class="f-logo-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                        <span class="f-logo-name">Badminton<em>Hub</em></span>
+                        <span class="f-logo-name">Narasa<em>Badminton</em></span>
                     </a>
                     <p class="f-tagline">Platform booking lapangan badminton #1 di Indonesia. Main lebih mudah, lebih cepat, lebih menyenangkan.</p>
                     <div class="f-socials">
@@ -679,7 +819,7 @@
     <hr class="f-div">
     <div class="container">
         <div class="f-bottom">
-            <div class="f-copy">© 2026 BadmintonHub. Dibuat dengan ❤️ untuk pecinta bulutangkis Indonesia.</div>
+            <div class="f-copy">© 2026 Narasa Badminton. Dibuat dengan ❤️ untuk pecinta bulutangkis Indonesia.</div>
             <div class="f-legal"><a href="#">Privasi</a><a href="#">Syarat</a><a href="#">Cookie</a></div>
             <div class="f-status"><div class="f-dot"></div>Semua sistem normal</div>
         </div>
@@ -746,6 +886,135 @@ const cobs=new IntersectionObserver(es=>es.forEach(entry=>{
     cobs.unobserve(el);
 }),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cobs.observe(el));
+
+/* ══════ DIGITAL CLOCK ══════ */
+const hariNama = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const bulanNama = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function updateClock() {
+    // Gunakan timezone Asia/Jakarta
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById('clkH1').textContent = h[0];
+    document.getElementById('clkH2').textContent = h[1];
+    document.getElementById('clkM1').textContent = m[0];
+    document.getElementById('clkM2').textContent = m[1];
+    document.getElementById('clkS1').textContent = s[0];
+    document.getElementById('clkS2').textContent = s[1];
+
+    const hari = hariNama[now.getDay()];
+    const tgl = now.getDate();
+    const bln = bulanNama[now.getMonth()];
+    const thn = now.getFullYear();
+    document.getElementById('clkDate').textContent = `${hari}, ${tgl} ${bln} ${thn}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ══════ LAPANGAN AVAILABILITY ══════ */
+const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
+const availGrid = document.getElementById('availGrid');
+const availSkeleton = document.getElementById('availSkeleton');
+const availEmpty = document.getElementById('availEmpty');
+
+function renderBadge(status) {
+    if (status === 'Sedang Digunakan') return '<div class="court-badge badge-digunakan"><i class="bi bi-circle-fill" style="font-size:7px;"></i> Sedang Digunakan</div>';
+    if (status === 'Ada Booking') return '<div class="court-badge badge-dibooking"><i class="bi bi-circle-fill" style="font-size:7px;"></i> Ada Booking</div>';
+    return '<div class="court-badge badge-tersedia"><i class="bi bi-circle-fill" style="font-size:7px;"></i> Tersedia</div>';
+}
+
+function renderSchedule(bookings) {
+    if (!bookings || bookings.length === 0) {
+        return `<div class="court-empty-schedule"><i class="bi bi-check-circle"></i>Tidak ada booking hari ini — Lapangan kosong</div>`;
+    }
+    let html = '<div class="schedule-list">';
+    bookings.forEach(b => {
+        const isAktif = b.sedang_digunakan;
+        const cls = isAktif ? 'aktif' : 'pending';
+        const statusCls = isAktif ? 'aktif-s' : 'pending-s';
+        const statusText = isAktif ? 'Berlangsung' : b.status;
+        const icon = isAktif ? 'bi-play-circle-fill' : 'bi-clock';
+        html += `<div class="schedule-item ${cls}">
+            <span class="sch-time"><i class="bi ${icon}" style="font-size:12px;"></i> ${b.jam_mulai} - ${b.jam_selesai}</span>
+            <span class="sch-status ${statusCls}">${statusText}</span>
+        </div>`;
+    });
+    html += '</div>';
+    return html;
+}
+
+function renderCard(lap) {
+    const imgHtml = lap.gambar
+        ? `<img src="${lap.gambar}" alt="${lap.nama_lapangan}" loading="lazy">`
+        : `<div class="court-img-placeholder"><i class="bi bi-dribbble"></i></div>`;
+
+    const fasilitas = lap.fasilitas ? lap.fasilitas : '-';
+    const tipe = lap.tipe ? lap.tipe : 'Standard';
+    const harga = new Intl.NumberFormat('id-ID').format(lap.harga_per_jam);
+
+    // URL booking — jika belum login, redirect ke login dulu
+    const bookUrl = isLoggedIn
+        ? `/user/booking/${lap.id}`
+        : `/login`;
+
+    return `<div class="court-card sr">
+        <div class="court-img-wrap">
+            ${imgHtml}
+            ${renderBadge(lap.status_realtime)}
+        </div>
+        <div class="court-body">
+            <div class="court-name">${lap.nama_lapangan}</div>
+            <div class="court-meta">
+                <span><i class="bi bi-tag"></i> ${tipe}</span>
+                <span><i class="bi bi-people"></i> ${lap.kapasitas || '-'} orang</span>
+                <span><i class="bi bi-tools"></i> ${fasilitas}</span>
+            </div>
+            <div class="court-price">Rp ${harga} <small>/ jam</small></div>
+            <div class="court-schedule">
+                <div class="court-schedule-title"><i class="bi bi-calendar-event"></i> Jadwal Hari Ini</div>
+                ${renderSchedule(lap.bookings_today)}
+            </div>
+            <div class="court-action">
+                <a href="${bookUrl}" class="btn-book"><i class="bi bi-calendar-plus"></i> Booking Sekarang</a>
+            </div>
+        </div>
+    </div>`;
+}
+
+function fetchAvailability() {
+    fetch('/api/lapangan-availability')
+        .then(res => res.json())
+        .then(data => {
+            availSkeleton.style.display = 'none';
+            if (!data.lapangans || data.lapangans.length === 0) {
+                availGrid.style.display = 'none';
+                availEmpty.style.display = 'block';
+                return;
+            }
+            availEmpty.style.display = 'none';
+            availGrid.style.display = 'grid';
+            availGrid.innerHTML = data.lapangans.map(renderCard).join('');
+
+            // Re-observe scroll reveal for new cards
+            availGrid.querySelectorAll('.sr').forEach(el => {
+                el.classList.remove('in');
+                obs.observe(el);
+            });
+        })
+        .catch(err => {
+            console.error('Gagal memuat data lapangan:', err);
+            availSkeleton.style.display = 'none';
+            availGrid.style.display = 'none';
+            availEmpty.style.display = 'block';
+        });
+}
+
+// Initial fetch + polling setiap 30 detik
+fetchAvailability();
+setInterval(fetchAvailability, 30000);
 </script>
 </body>
 </html>

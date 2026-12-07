@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Exports;
 
@@ -28,8 +28,8 @@ class LaporanExport implements FromView, ShouldAutoSize, WithDrawings
     {
         $drawing = new Drawing();
         $drawing->setName('Logo');
-        $drawing->setDescription('Logo Badminton Hub');
-        $drawing->setPath(public_path('images/Logo BadmintonHub.png'));
+        $drawing->setDescription('Logo Narasa Badminton');
+        $drawing->setPath(public_path('images/Logo Narasa Badminton.png'));
         $drawing->setHeight(60);
         $drawing->setCoordinates('A2');
         $drawing->setOffsetX(10);

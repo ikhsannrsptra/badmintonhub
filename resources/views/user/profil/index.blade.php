@@ -3,7 +3,7 @@
 @section('content')
 
 {{-- ═══════════════════════════════════════════════════════════
-     PROFIL PAGE — BadmintonHub Premium UI
+     PROFIL PAGE — Narasa Badminton Premium UI
      Semua fungsi asli tetap terjaga:
      • route('user.profil.update') — POST form update
      • route('user.dashboard')    — tombol Batal

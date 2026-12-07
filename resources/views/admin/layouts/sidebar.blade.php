@@ -2,11 +2,11 @@
     <div class="brand-box">
         <div class="d-flex align-items-center gap-2">
             <span class="brand-logo">
-                <img src="{{ asset('images/Logo BadmintonHub.png') }}" alt="Logo BadmintonHub" style="width: 36px; height: 36px; object-fit: contain;">
+                <img src="{{ asset('images/Logo Narasa Badminton.png') }}" alt="Logo Narasa Badminton" style="width: 36px; height: 36px; object-fit: contain;">
             </span>
 
             <div>
-                <h6 class="fw-bold mb-0">BadmintonHub</h6>
+                <h6 class="fw-bold mb-0">Narasa Badminton</h6>
                 <small class="text-muted">Admin Panel</small>
             </div>
         </div>

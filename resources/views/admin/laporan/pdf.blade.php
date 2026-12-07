@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Laporan Booking - BadmintonHub</title>
+    <title>Laporan Booking - Narasa Badminton</title>
     <style>
         body { 
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
@@ -78,13 +78,13 @@
         <tr>
             <td width="20%">
                 <div class="logo-box">
-                    <img src="{{ public_path('images/Logo BadmintonHub.png') }}" alt="Logo Badminton Hub">
+                    <img src="{{ public_path('images/Logo Narasa Badminton.png') }}" alt="Logo Narasa Badminton">
                 </div>
             </td>
             <td width="80%" style="text-align: left;">
-                <h1 class="kop-title">BADMINTON HUB</h1>
+                <h1 class="kop-title">Narasa Badminton</h1>
                 <p class="kop-address">Jl. Gotong Royong II Purwodadi,Kecamatan Sukarami Kelurahan Sukodadi, Palembang</p>
-                <p class="kop-contact">Telp: 0812-3456-7890 | Email: badmintonhub@gmail.com | Web: www.badmintonhub.com</p>
+                <p class="kop-contact">Telp: 0812-3456-7890 | Email: narasabadminton@gmail.com | Web: www.narasabadminton.com</p>
             </td>
         </tr>
     </table>
@@ -139,7 +139,7 @@
             <td>
                 <div class="footer-date">Palembang, {{ now()->timezone('Asia/Jakarta')->format('d F Y') }}</div>
                 <div class="footer-name">{{ auth()->user()->name ?? 'Administrator' }}</div>
-                <div class="footer-role">Admin BadmintonHub</div>
+                <div class="footer-role">Admin Narasa Badminton</div>
             </td>
         </tr>
     </table>

@@ -93,7 +93,7 @@
             </h2>
 
             <p class="mb-3 text-muted">
-                Selamat datang kembali di BadmintonHub.
+                Selamat datang kembali di Narasa Badminton.
                 Yuk booking lapangan favoritmu hari ini 🏸
             </p>
 

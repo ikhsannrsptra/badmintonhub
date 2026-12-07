@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>User - BadmintonHub</title>
+    <title>User - Narasa Badminton</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -171,11 +171,11 @@
     <div class="brand-box">
         <div class="d-flex align-items-center gap-2">
             <span class="brand-logo">
-                <img src="{{ asset('images/Logo BadmintonHub.png') }}" alt="Logo BadmintonHub">
+                <img src="{{ asset('images/Logo Narasa Badminton.png') }}" alt="Logo Narasa Badminton">
             </span>
 
             <div>
-                <h6 class="fw-bold mb-0">BadmintonHub</h6>
+                <h6 class="fw-bold mb-0">Narasa Badminton</h6>
                 <small class="text-muted">User Portal</small>
             </div>
         </div>
